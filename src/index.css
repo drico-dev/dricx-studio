@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Couleurs du logo Dricx Studio */
+@theme {
+  --color-navy: #0b2d56;
+  --color-deep: #061a33;
+  --color-royal: #1d6fd6;
+  --color-cyan: #00b4ff;
+  --color-ice: #f1f7ff;
+  --color-slate: #4a5a72;
+  --color-line: #d8e4f3;
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  /* Lenis gère lui-même le défilement doux : pas de double lissage */
+  html.lenis { scroll-behavior: auto; }
+  body { @apply bg-white text-navy font-sans antialiased; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.05; }
+  ::selection { background: var(--color-cyan); color: var(--color-deep); }
+  :focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer utilities {
+  .wide { font-stretch: 125%; }
+  /* Coupe en biais reprise de la barre diagonale du « D » */
+  .cut-left { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+  .cut-top { clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%); }
+  .cut-bottom { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6vw), 0 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
