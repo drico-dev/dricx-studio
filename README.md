@@ -32,7 +32,6 @@ Couleurs du logo : `src/index.css` (bloc `@theme`).
   - `ParallaxImage` : image dévoilée par un masque en biais puis légère parallaxe.
   - `CountUp` : chiffre qui compte jusqu'à sa valeur.
   - `Magnetic` : bouton attiré par la souris (`max` = déplacement en px).
-  - `ScrollProgress` : barre de progression de lecture en haut de l'écran.
 - `src/lib/useTilt.js` : inclinaison 3D + reflet sous la souris (cartes Tarifs).
 - La navbar se cache quand on descend et revient quand on remonte (`Navbar.jsx`).
 - Effets qui suivent la souris : seulement avec une souris (`useMouseMotion`), jamais au doigt.
