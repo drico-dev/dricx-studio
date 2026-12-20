@@ -48,7 +48,7 @@ export const NAV_LINKS = [
 // Chiffres repris du portfolio
 export const STATS = [
   { value: '4+', label: 'projets livrés' },
-  { value: '5+', label: 'clients accompagnés' },
+  { value: '5+', label: 'clients accompa\u00ADgnés' }, // \u00AD : césure invisible, utilisée seulement sur très petit écran
   { value: '24 h', label: 'pour une première réponse' },
 ]
 

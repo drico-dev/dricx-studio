@@ -29,7 +29,7 @@ function Step({ step, i, progress, rich, row }) {
           <span className="relative">{i + 1}</span>
         </motion.span>
       </div>
-      <h3 className="mt-6 text-[22px] font-bold">{step.title}</h3>
+      <h3 className="mt-6 text-[22px] font-bold lg:min-h-[2lh]">{step.title}</h3>
       <p className="mt-3 text-white/75">{step.text}</p>
     </Reveal>
   )

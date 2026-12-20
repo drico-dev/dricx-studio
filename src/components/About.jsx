@@ -29,7 +29,7 @@ export default function About() {
           <motion.div
             aria-hidden="true"
             style={rich ? { y: backY } : undefined}
-            className="absolute -right-5 -top-5 h-[88%] w-[88%]"
+            className="absolute -right-3 -top-3 h-[88%] w-[88%] sm:-right-5 sm:-top-5"
           >
             <motion.div
               initial={{ opacity: 0, x: 30 }}

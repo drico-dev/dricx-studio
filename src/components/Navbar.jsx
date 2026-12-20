@@ -51,7 +51,8 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Magnetic className="hidden sm:inline-flex">
+          <div className="hidden sm:block">
+            <Magnetic>
             <a
               href={whatsappLink()}
               target="_blank"
@@ -61,7 +62,8 @@ export default function Navbar() {
               <WhatsAppIcon className="h-4 w-4" />
               Discuter de mon projet
             </a>
-          </Magnetic>
+            </Magnetic>
+          </div>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}

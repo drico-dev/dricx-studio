@@ -85,28 +85,28 @@ export default function Hero() {
 
       <div className="relative mx-auto grid max-w-[1240px] gap-14 px-5 pb-20 pt-14 md:px-8 lg:min-h-[calc(100vh-72px)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:pb-24 lg:pt-10">
         <motion.div style={rich ? { y: textY, opacity: textOpacity } : undefined} className="max-w-[600px]">
-          <SplitHeading as="h1" onLoad delay={0.15} className="text-[38px] font-extrabold text-navy sm:text-[54px] lg:text-[62px]">
+          <SplitHeading as="h1" onLoad delay={0.15} className="text-[32px] font-extrabold text-navy min-[380px]:text-[40px] sm:text-[54px] lg:text-[50px] xl:text-[62px]">
             Des sites et des applications qui font venir vos clients.
           </SplitHeading>
           <Reveal as="p" onLoad delay={0.6} className="mt-6 max-w-[540px] text-lg text-slate">
             Dricx Studio conçoit des sites vitrines, des boutiques en ligne, des applications web et mobiles et des logos pour les entreprises qui veulent être trouvées, choisies et contactées.
           </Reveal>
           <Reveal onLoad delay={0.72} className="mt-9 flex flex-wrap gap-3">
-            <Magnetic>
+            <Magnetic className="w-full sm:w-auto">
               <a
                 href={whatsappLink()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-royal px-7 py-4 text-base font-semibold text-white shadow-[0_12px_30px_-10px_rgba(29,111,214,0.8)] transition-[background-color,box-shadow,scale] duration-300 hover:bg-navy hover:shadow-[0_18px_40px_-12px_rgba(11,45,86,0.7)] active:scale-[0.97]"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-royal px-7 py-4 text-base font-semibold text-white shadow-[0_12px_30px_-10px_rgba(29,111,214,0.8)] transition-[background-color,box-shadow,scale] duration-300 hover:bg-navy hover:shadow-[0_18px_40px_-12px_rgba(11,45,86,0.7)] active:scale-[0.97]"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 Discuter sur WhatsApp
               </a>
             </Magnetic>
-            <Magnetic>
+            <Magnetic className="w-full sm:w-auto">
               <a
                 href="#realisations"
-                className="inline-flex items-center rounded-full px-7 py-4 text-base font-semibold text-navy ring-1 ring-line transition-[box-shadow,scale] duration-300 hover:ring-royal active:scale-[0.97]"
+                className="inline-flex w-full items-center justify-center rounded-full px-7 py-4 text-base font-semibold text-navy ring-1 ring-line transition-[box-shadow,scale] duration-300 hover:ring-royal active:scale-[0.97]"
               >
                 Voir les réalisations
               </a>
@@ -115,12 +115,12 @@ export default function Hero() {
 
           <RevealGroup as="dl" onLoad delay={0.85} className="mt-12 grid max-w-[520px] grid-cols-3 divide-x divide-line border-t border-line pt-6">
             {STATS.map((s, i) => (
-              <RevealItem key={s.label} className="px-4 first:pl-0">
+              <RevealItem key={s.label} className="px-2.5 first:pl-0 min-[380px]:px-3 sm:px-4">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="text-[28px] font-extrabold wide text-navy">
+                <dd className="text-[22px] font-extrabold wide text-navy min-[380px]:text-[24px] sm:text-[28px]">
                   <CountUp value={s.value} delay={0.95 + i * 0.12} />
                 </dd>
-                <dd className="text-sm leading-snug text-slate">{s.label}</dd>
+                <dd className="hyphens-auto text-[12px] leading-snug text-slate min-[380px]:text-[13px] sm:text-sm">{s.label}</dd>
               </RevealItem>
             ))}
           </RevealGroup>

@@ -20,7 +20,7 @@ const feature = {
   show: { opacity: 1, x: 0, transition: { duration: DURATION.fast, ease: EASE.soft } },
 }
 
-function PlanCard({ plan, i, row }) {
+function PlanCard({ plan, i, row, wide }) {
   const hi = plan.highlight
   const { enabled, tiltProps, glareStyle } = useTilt(hi ? 5 : 6)
   return (
@@ -29,9 +29,9 @@ function PlanCard({ plan, i, row }) {
       variants={card}
       delay={row ? i * 0.12 : 0}
       {...tiltProps}
-      className={`relative flex flex-col rounded-3xl p-8 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 md:p-9 ${
+      className={`relative flex flex-col rounded-3xl p-8 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 md:p-9 lg:p-7 xl:p-9 ${wide ? 'md:col-span-2 lg:col-span-1' : ''} ${
         hi
-          ? 'bg-navy text-white shadow-[0_30px_60px_-25px_rgba(11,45,86,0.8)] hover:shadow-[0_40px_70px_-25px_rgba(11,45,86,0.9)] lg:-my-4 lg:py-12'
+          ? 'bg-navy text-white shadow-[0_30px_60px_-25px_rgba(11,45,86,0.8)] hover:shadow-[0_40px_70px_-25px_rgba(11,45,86,0.9)] lg:-my-4 lg:py-11 xl:py-12'
           : 'bg-white ring-1 ring-line hover:shadow-[0_30px_60px_-30px_rgba(11,45,86,0.35)]'
       }`}
     >
@@ -45,12 +45,15 @@ function PlanCard({ plan, i, row }) {
         </motion.span>
       )}
       <h3 className={`text-[22px] font-bold ${hi ? 'text-white' : 'text-navy'}`}>{plan.name}</h3>
-      <p className={`mt-1 text-[15px] ${hi ? 'text-white/70' : 'text-slate'}`}>{plan.for}</p>
-      <p className="mt-7 flex items-baseline gap-2">
-        <span className={`text-[40px] font-extrabold wide leading-none ${hi ? 'text-white' : 'text-navy'}`}>{plan.price}</span>
+      <p className={`mt-1 text-[15px] lg:min-h-[2lh] ${hi ? 'text-white/70' : 'text-slate'}`}>{plan.for}</p>
+      <p className="mt-7 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className={`whitespace-nowrap text-[36px] font-extrabold wide leading-none sm:text-[40px] lg:text-[32px] xl:text-[40px] ${hi ? 'text-white' : 'text-navy'}`}>{plan.price}</span>
         {plan.currency && <span className={`font-semibold ${hi ? 'text-cyan' : 'text-royal'}`}>{plan.currency}</span>}
       </p>
-      <motion.ul variants={stagger(0.3, 0.06)} className="mt-8 flex-1 space-y-3.5">
+      <motion.ul
+        variants={stagger(0.3, 0.06)}
+        className={`mt-8 flex-1 space-y-3.5 ${wide ? 'md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-3.5 md:space-y-0 lg:block lg:space-y-3.5' : ''}`}
+      >
         {plan.features.map((f) => (
           <motion.li key={f} variants={feature} className="flex gap-3 text-[16px]">
             <Check className={`mt-1 h-4 w-4 shrink-0 ${hi ? 'text-cyan' : 'text-royal'}`} strokeWidth={3} />
@@ -82,9 +85,10 @@ export default function Pricing() {
           Choisissez une base, on l'adapte ensuite à votre activité. Le prix final est confirmé dans le devis avant tout démarrage.
         </Reveal>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+        <div className="mt-14 grid gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:items-stretch">
           {PRICING.map((plan, i) => (
-            <PlanCard key={plan.name} plan={plan} i={i} row={row} />
+            // Tablette : 2 colonnes, la dernière carte prend toute la largeur
+            <PlanCard key={plan.name} plan={plan} i={i} row={row} wide={i === PRICING.length - 1 && PRICING.length % 2 === 1} />
           ))}
         </div>
         <Reveal as="p" className="mt-10 text-[15px] text-slate">{PRICING_NOTE}</Reveal>
