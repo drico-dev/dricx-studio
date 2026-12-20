@@ -15,16 +15,10 @@ const menuItem = {
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const { scrollY } = useScroll()
 
-  // Se cache quand on descend (plus de place pour le contenu), revient dès qu'on remonte
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0
-    setScrolled(y > 12)
-    if (Math.abs(y - prev) < 4) return
-    setHidden(y > prev && y > 240)
-  })
+  // La barre reste toujours visible ; elle prend juste une ombre dès qu'on a quitté le haut de page
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 12))
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
@@ -35,10 +29,8 @@ export default function Navbar() {
   return (
     <motion.header
       initial={{ y: '-100%' }}
-      animate={{ y: hidden && !open ? '-100%' : '0%' }}
-      transition={{ duration: hidden ? DURATION.fast + 0.1 : DURATION.base * 0.7, ease: EASE.out }}
-      // Navigation au clavier : la barre réapparaît dès qu'un de ses liens reçoit le focus
-      onFocusCapture={() => setHidden(false)}
+      animate={{ y: '0%' }}
+      transition={{ duration: DURATION.base, ease: EASE.out, delay: 0.05 }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
         scrolled || open ? 'bg-white/95 shadow-[0_8px_30px_-12px_rgba(11,45,86,0.25)] backdrop-blur' : 'bg-white shadow-[0_1px_0_var(--color-line)]'
       }`}
